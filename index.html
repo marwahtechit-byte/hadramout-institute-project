@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشروع تخرج | معهد حضرموت للغات</title>
+
+  <style>
+    :root {
+      --green-dark: #064e3b;
+      --green-main: #0f7a4d;
+      --green-light: #10b981;
+      --green-soft: #ecfdf5;
+      --gold: #d6b15e;
+      --text-dark: #10231c;
+      --text-muted: #5b6b64;
+      --white: #ffffff;
+      --border: #dceee6;
+      --shadow: 0 18px 45px rgba(6, 78, 59, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 35%),
+        linear-gradient(180deg, #f6fbf8 0%, #eef8f2 100%);
+      color: var(--text-dark);
+      line-height: 1.9;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #063c2e 0%, #0f7a4d 55%, #11a66c 100%);
+      color: white;
+      text-align: center;
+      padding: 75px 20px 65px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero::before {
+      top: -90px;
+      right: -80px;
+    }
+
+    .hero::after {
+      bottom: -100px;
+      left: -80px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: 36px;
+      line-height: 1.5;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: auto;
+      font-size: 18px;
+      opacity: 0.95;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--green-dark);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: auto;
+      padding: 38px 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      color: var(--green-dark);
+      margin: 0 0 12px;
+      font-size: 25px;
+      position: relative;
+      padding-right: 18px;
+    }
+
+    .section-title::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 13px;
+      width: 7px;
+      height: 28px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, var(--green-light), var(--gold));
+    }
+
+    .section-intro {
+      margin: 0 0 22px;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #f0fdf4, #ffffff);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      color: var(--text-dark);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: white;
+      padding: 22px;
+      border-radius: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-box::after {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.09);
+      left: -20px;
+      bottom: -20px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 4px;
+      color: #f8e7b0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      background: linear-gradient(180deg, #ffffff, #f2fbf6);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(6, 78, 59, 0.08);
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--green-light), var(--gold));
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(6, 78, 59, 0.15);
+    }
+
+    .feature-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      background: var(--green-dark);
+      color: #f8e7b0;
+      border-radius: 15px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .feature-card h3 {
+      color: var(--green-dark);
+      font-size: 18px;
+      margin: 0 0 10px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      margin: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .info-box {
+      background: var(--green-soft);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--green-main);
+      padding: 16px;
+      border-radius: 16px;
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .team-member {
+      background: linear-gradient(135deg, #ffffff, #f0fdf4);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-main), var(--green-light));
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .team-member span {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .supervisor {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #064e3b, #0f7a4d);
+      color: white;
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: 15px;
+    }
+
+    .supervisor .avatar {
+      background: #f8e7b0;
+      color: var(--green-dark);
+    }
+
+    .supervisor strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .supervisor span {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+    }
+
+    .tagline {
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(6, 78, 59, 0.95), rgba(15, 122, 77, 0.95)),
+        url("");
+      color: white;
+      padding: 32px 22px;
+      border-radius: 24px;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: var(--shadow);
+    }
+
+    .tagline small {
+      display: block;
+      font-size: 14px;
+      font-weight: normal;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer {
+      text-align: center;
+      background: #e8f5ee;
+      padding: 22px;
+      color: var(--text-muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 55px 18px 45px;
+      }
+
+      .hero h1 {
+        font-size: 25px;
+      }
+
+      .hero p {
+        font-size: 15.5px;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: 20px;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+
+      .tagline {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">مشروع تخرج | قسم تقنية المعلومات</span>
+      <h1>نظام إدارة بيانات وعمليات معهد حضرموت للغات</h1>
+      <p>
+        تطبيق ويب يحوّل بيانات المعهد وعملياته من ملفات متفرقة إلى منظومة رقمية موحّدة،
+        تُسهّل الإدارة، وتدعم الدقة، وتمنح الشهادات موثوقية إلكترونية قابلة للتحقق.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#features" class="btn btn-primary">استعراض وظائف النظام</a>
+        <a href="#team" class="btn btn-secondary">فريق التطوير</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="card">
+      <h2 class="section-title">نبذة عن المشروع</h2>
+      <p>
+        يهدف المشروع إلى تطوير تطبيق ويب يساعد معهد حضرموت للغات على إدارة بياناته وعملياته
+        داخل نظام واحد مترابط، بدلًا من الاعتماد على ملفات متفرقة مثل Excel وAccess وWord.
+        ويساهم النظام في تسهيل الوصول إلى البيانات، وتقليل الأخطاء الناتجة عن الإدخال اليدوي،
+        وتحسين متابعة العمليات اليومية داخل المعهد.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">فكرة المشروع</h2>
+      <div class="highlight">
+        جاءت فكرة المشروع لمعالجة مشكلة تشتت البيانات وصعوبة متابعتها داخل المعهد،
+        من خلال بناء نظام رقمي موحد يربط بيانات الطلاب بالدورات والدبلومات والسندات المالية
+        والدرجات والشهادات، بما يدعم العمل الإداري والأكاديمي والمالي بصورة أكثر تنظيمًا.
+      </div>
+
+     
+<div class="stats-grid">
+  <div class="stat-box">
+    <strong>منظومة موحدة</strong>
+    لإدارة بيانات الطلاب والدورات والسندات والشهادات في مكان واحد
+  </div>
+
+  <div class="stat-box">
+    <strong>شهادات موثوقة</strong>
+    تحقق إلكتروني من صحة الشهادات عبر QR Code
+  </div>
+
+  <div class="stat-box">
+    <strong>تقنية APEX</strong>
+    تطوير سريع وآمن بالاعتماد على Oracle APEX
+  </div>
+
+  <div class="stat-box">
+    <strong>اختبار واقعي</strong>
+    تجربة النظام على بيانات فعلية للتحقق من كفاءته
+  </div>
+</div>
+
+
+    <section class="card" id="features">
+      <h2 class="section-title">أبرز وظائف النظام</h2>
+      <p class="section-intro">
+        صُمم النظام ليكون مركزًا رقميًا متكاملًا لإدارة رحلة الطالب داخل المعهد،
+        من أول تسجيل وحتى إصدار الشهادة والتحقق منها إلكترونيًا.
+      </p>
+
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <span class="feature-number">01</span>
+          <h3>ملف رقمي متكامل للطالب</h3>
+          <p>
+            يجمع بيانات الطالب وتسجيلاته وسنداته ودرجاته وشهاداته في سجل واحد مترابط وواضح.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-number">02</span>
+          <h3>إدارة مرنة للدورات والدبلومات</h3>
+          <p>
+            تنظيم البرامج والدورات وربطها بالمعلمين والطلاب، مع متابعة تفاصيلها من مكان واحد.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-number">03</span>
+          <h3>متابعة أكاديمية دقيقة</h3>
+          <p>
+            رصد الدرجات ومتابعة نتائج الطلاب بطريقة تدعم تحديد أهلية الطالب لإصدار الشهادة.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-number">04</span>
+          <h3>سندات مالية مترابطة</h3>
+          <p>
+            إصدار السندات ومتابعة حالة الدفع مع ربط كل سند بالطالب والدورة أو البرنامج المناسب.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-number">05</span>
+          <h3>شهادات ذكية قابلة للتحقق</h3>
+          <p>
+            تصميم وإصدار وطباعة الشهادات، مع دعم التحقق الإلكتروني من صحتها عبر QR Code.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-number">06</span>
+          <h3>تقارير ولوحات متابعة</h3>
+          <p>
+            تحويل البيانات إلى مؤشرات وإحصائيات تساعد الإدارة على المتابعة واتخاذ القرار.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-number">07</span>
+          <h3>صلاحيات منظمة حسب الدور</h3>
+          <p>
+            توزيع الصلاحيات بين الإدارة والسكرتير والمعلم، ليعمل كل مستخدم ضمن نطاق مهامه.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-number">08</span>
+          <h3>تصدير ونسخ احتياطي</h3>
+          <p>
+            دعم تصدير البيانات وحفظ نسخة احتياطية لتسهيل الحماية أو النقل أو الاستعادة عند الحاجة.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">بيانات المشروع</h2>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <strong>الجهة المستفيدة</strong>
+         معهد حضرموت للغات - سيئون
+        </div>
+
+        <div class="info-box">
+          <strong>القسم</strong>
+          قسم تقنية المعلومات
+        </div>
+
+        <div class="info-box">
+          <strong>الكلية</strong>
+          كلية الحاسبات وتقنية المعلومات
+        </div>
+
+        <div class="info-box">
+          <strong>نوع المشروع</strong>
+          تطبيق ويب لإدارة البيانات والعمليات
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="team">
+      <h2 class="section-title">فريق التطوير</h2>
+      <p class="section-intro">
+        تم تنفيذ المشروع بواسطة فريق من طالبات قسم تقنية المعلومات ضمن متطلبات مشروع التخرج.
+      </p>
+
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="avatar">1</div>
+          <div>
+            <strong>إسراء فاروق التميمي</strong><br>
+            <span>فريق التطوير</span>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <div class="avatar">2</div>
+          <div>
+            <strong>خولة عبدالله الحبشي</strong><br>
+            <span>فريق التطوير</span>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <div class="avatar">3</div>
+          <div>
+            <strong>مروة هادي عبدون</strong><br>
+            <span>فريق التطوير</span>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <div class="avatar">4</div>
+          <div>
+            <strong>مطيعة سالم العامري</strong><br>
+            <span>فريق التطوير</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">المشرف على المشروع</h2>
+
+      <div class="supervisor">
+        <div class="avatar">د</div>
+        <div>
+          <strong>مازن محمد الكثيري</strong>
+          <span>مشرف مشروع التخرج</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tagline">
+      من ملفات متفرقة إلى نظام رقمي موحّد
+      <small>حل تقني لتنظيم بيانات وعمليات معهد حضرموت للغات</small>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    مشروع تخرج | نظام إدارة بيانات وعمليات معهد حضرموت للغات
+  </footer>
+
+</body>
+</html>
+
